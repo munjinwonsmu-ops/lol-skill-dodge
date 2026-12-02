@@ -11,10 +11,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
-import 문진원_Ui_통합.BufferedGamePanel;
 import 문진원_Ui_통합.HealthBar;
 
-public class GamePanel extends BufferedGamePanel implements ActionListener, KeyListener {
+public class GamePanel extends JPanel implements ActionListener, KeyListener {
     private static final long SPEED_DURATION_MS = 4000L;
 
     private static final int width = 960;
@@ -219,7 +218,9 @@ public class GamePanel extends BufferedGamePanel implements ActionListener, KeyL
     }
 
     @Override
-    protected void drawFrame(Graphics2D g2d) {
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2d = (Graphics2D) g.create();
         g2d.scale(getWidth() / (double) width, getHeight() / (double) height);
         g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g2d.drawImage(map, 0, 0, width, height, null);
@@ -304,6 +305,7 @@ public class GamePanel extends BufferedGamePanel implements ActionListener, KeyL
         g2d.setColor(new Color(190, 200, 215));
         g2d.drawString("2. 일반전  ·  방향키 / WASD  ·  검 5개로 적 처치  ·  물약은 회복, 속도 아이템은 4초 가속", 338, 28);
         HealthBar.draw(g2d, playerHp, maxHp);
+        g2d.dispose();
     }
 
     private BufferedImage getImageByType(ItemType type) {
