@@ -191,13 +191,8 @@ public class BombDodgePanel extends JPanel {
        
             public void keyPressed(KeyEvent e) {
 
-                // 누른 키가 ESC인지 확인
-                //KeyEvent.VK_ESCAPE = esc키의 고유 번호를 나타내는 상수
-                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-
-                    // ESC를 눌렀다면 게임 프로그램 종료
-                    System.exit(0);
-                }
+                // ESC로 메뉴에 돌아가는 동작은 통합 화면에서 처리
+                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) return;
 
                 // 현재 누른 키의 번호를 keys에 저장
                 keys.add(e.getKeyCode());
